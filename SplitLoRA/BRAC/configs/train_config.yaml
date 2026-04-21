@@ -1,0 +1,27 @@
+# configs/train_config.yaml
+# Training configuration for ElasticSplit experiments
+
+model:
+  name: "gpt2"
+  hidden_size: 768
+  n_layers: 12
+  lora_alpha: 16
+
+training:
+  batch_size: 8
+  seq_len: 512
+  learning_rate: 2.0e-4
+  optimizer: "adamw"
+  weight_decay: 0.01
+  max_rounds: 80
+  local_steps: 50
+  aggregation_period: 1
+
+data:
+  dataset: "e2e_nlg"
+  dirichlet_alpha: 0.5
+  val_split: 0.1
+
+clients:
+  n_clients: 5
+  budget_profile: "hetero5"

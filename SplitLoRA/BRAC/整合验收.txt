@@ -1,0 +1,12 @@
+# 1. 目录合并
+cp -r pack_a/* pack_b/* elasticsplit/
+
+# 2. 单元测试
+cd elasticsplit && python tests/test_core.py
+
+# 3. 一键跑
+bash run_all.sh
+
+# 4. 检查产出
+ls results/tables/  # 四个 md + 四个 tex
+ls results/figs/    # fig3_5, fig3_6 各三种格式

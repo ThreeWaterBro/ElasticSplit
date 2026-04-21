@@ -1,0 +1,32 @@
+# configs/heavyweight_assumptions.yaml
+# 论文§3.3.1 参数说明直接引用这里的值（不做真实通信，仅用于延迟建模）
+
+# 客户端硬件配置
+clients:
+  memory_gb: [5, 8, 10, 15, 20]
+  compute_tflops: [0.8, 1.5, 2.2, 3.5, 5.0]
+  bandwidth_up_mbps: [320, 380, 450, 520, 580]
+  bandwidth_down_mbps: [350, 400, 470, 540, 600]
+  power_budget_w: 1.0
+
+# 服务器配置
+server:
+  compute_tflops: 40.0
+
+# OFDMA 无线资源配置
+ofdma:
+  n_subchannels: 64
+  subchannel_bandwidth_mhz: 1.0
+
+# 模型分析参数
+model_profiling:
+  per_layer_flops: 1.8e9
+  lora_flops_per_rank: 6.0e6
+  activation_bytes_per_layer: 8.0e6
+  lora_adapter_bytes_per_rank: 0.1e6
+
+# 秩搜索配置
+rank_search:
+  Q_full: [2, 4, 8, 16, 32, 64, 128]
+  Q_safe: [2, 4, 8, 16, 32]
+  r_max: 32
